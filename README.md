@@ -96,6 +96,58 @@ Both normalize input with `trim` then `toUpperCase`. Both return `null` for
 unknown codes, empty strings, wrong-length codes, and non-string values passed
 from untyped JavaScript.
 
+## Runtime updater
+
+The main package (`aviation-names`, `aviation-names/airport`, and
+`aviation-names/airline`) never makes network requests. If you want to pick up
+daily dataset updates at runtime without waiting for a new package release,
+import the opt-in `aviation-names/updater` subpath:
+
+```ts
+import { createUpdater } from "aviation-names/updater";
+
+const updater = createUpdater({
+  targets: ["airport", "airline"], // default; choose one or both
+  ttlMs: 24 * 60 * 60 * 1000,      // default: 24 hours
+});
+
+// Before sync(), lookups fall back to the bundled offline dataset:
+updater.airport("CGK"); // "Soekarno-Hatta International Airport"
+updater.airline("GA");  // "Garuda Indonesia"
+
+// Fetch fresh snapshots from jsDelivr (cached for ttlMs; concurrent calls deduplicate):
+const result = await updater.sync();
+// { updated: true, airportsCount: ..., airlinesCount: ..., syncedAt: ... }
+
+// Bypass the TTL cache when you need an immediate refresh:
+await updater.sync({ force: true });
+
+// Check npm manifest metadata on jsDelivr for a newer package version:
+const update = await updater.checkForUpdate();
+// { currentVersion: "...", latestVersion: "...", updateAvailable: boolean }
+
+// Discard synced data and revert lookups to the bundled offline dataset:
+updater.clear();
+```
+
+### Options & offline fallback
+
+- `targets` (`("airport" | "airline")[]`, default `["airport", "airline"]`) —
+  sync only the dataset(s) your app uses; non-targeted datasets continue using
+  the bundled offline data.
+- `ttlMs` (`number`, default `86400000` / 24h) — minimum interval between
+  network fetches in `sync()`, unless `{ force: true }` is passed.
+- `airportsUrl`, `airlinesUrl`, `manifestUrl` — override the default jsDelivr
+  URLs (`DEFAULT_AIRPORTS_URL`, `DEFAULT_AIRLINES_URL`, `DEFAULT_MANIFEST_URL`).
+- `fetch` — custom `fetch` implementation (defaults to `globalThis.fetch`).
+- **Offline fallback** — `updater.airport()` and `updater.airline()` remain
+  synchronous and always fall back to the bundled dataset before the first
+  `sync()` or after `clear()`. If `sync()` fails (offline, HTTP error, or
+  invalid payload), it never throws: it returns `{ updated: false, ..., error }`
+  and keeps the previously synced data (or bundled fallback if never synced).
+  Similarly, `checkForUpdate()` resolves with
+  `{ currentVersion, latestVersion: null, updateAvailable: false }` on failure.
+
 ## Size
 
 Measured on the built output, including the lookup code.

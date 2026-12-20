@@ -2,12 +2,12 @@ import { airline as bundledAirline } from "./airline.ts";
 import { airport as bundledAirport } from "./airport.ts";
 import pkg from "../package.json" with { type: "json" };
 
-export const DEFAULT_AIRPORTS_URL =
-  "https://cdn.jsdelivr.net/gh/nixentric/aviation-names@main/generated/airports.json";
-export const DEFAULT_AIRLINES_URL =
-  "https://cdn.jsdelivr.net/gh/nixentric/aviation-names@main/generated/airlines.json";
-export const DEFAULT_MANIFEST_URL =
-  "https://cdn.jsdelivr.net/npm/aviation-names@latest/package.json";
+const DATA_CDN_BASE = "https://cdn.jsdelivr.net/gh/nixentric/aviation-names@main/generated";
+const NPM_CDN_BASE = "https://cdn.jsdelivr.net/npm/aviation-names@latest";
+
+export const DEFAULT_AIRPORTS_URL = `${DATA_CDN_BASE}/airports.json`;
+export const DEFAULT_AIRLINES_URL = `${DATA_CDN_BASE}/airlines.json`;
+export const DEFAULT_MANIFEST_URL = `${NPM_CDN_BASE}/package.json`;
 
 const DEFAULT_TTL_MS = 24 * 60 * 60 * 1000;
 

@@ -6,6 +6,7 @@ export default defineConfig({
   dts: true,
   clean: true,
   treeshake: true,
+  minify: true,
   platform: "neutral",
   // Each entry inlines only the data it needs, so importing "aviation-names/airline"
   // never pulls the airport dataset into a consumer bundle.
