@@ -58,6 +58,11 @@
       "import": "./dist/airline.js",
       "require": "./dist/airline.cjs"
     },
+    "./updater": {
+      "types": "./dist/updater.d.ts",
+      "import": "./dist/updater.js",
+      "require": "./dist/updater.cjs"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
