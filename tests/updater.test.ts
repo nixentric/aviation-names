@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { createUpdater } from "../src/updater.ts";
+import {
+  DEFAULT_AIRLINES_URL,
+  DEFAULT_AIRPORTS_URL,
+  DEFAULT_MANIFEST_URL,
+  createUpdater,
+} from "../src/updater.ts";
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -11,6 +16,21 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 describe("createUpdater()", () => {
+  it("exports the expected default jsDelivr URLs", () => {
+    assert.equal(
+      DEFAULT_AIRPORTS_URL,
+      "https://cdn.jsdelivr.net/gh/nixentric/aviation-names@main/generated/airports.json",
+    );
+    assert.equal(
+      DEFAULT_AIRLINES_URL,
+      "https://cdn.jsdelivr.net/gh/nixentric/aviation-names@main/generated/airlines.json",
+    );
+    assert.equal(
+      DEFAULT_MANIFEST_URL,
+      "https://cdn.jsdelivr.net/npm/aviation-names@latest/package.json",
+    );
+  });
+
   it("falls back to bundled offline data before sync()", () => {
     const updater = createUpdater();
     assert.equal(updater.airport("CGK"), "Soekarno-Hatta International Airport");
