@@ -5,13 +5,13 @@
     "brotli": 79861
   },
   "airline": {
-    "raw": 19202,
+    "raw": 19207,
     "gzip": 9118,
-    "brotli": 8124
+    "brotli": 8129
   },
   "combined": {
-    "raw": 262966,
+    "raw": 262971,
     "gzip": 101879,
-    "brotli": 87772
+    "brotli": 87766
   }
 }
