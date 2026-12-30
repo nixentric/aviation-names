@@ -1,17 +1,17 @@
 {
   "airport": {
-    "raw": 244156,
-    "gzip": 93086,
-    "brotli": 79948
+    "raw": 244185,
+    "gzip": 93098,
+    "brotli": 79891
   },
   "airline": {
-    "raw": 19207,
-    "gzip": 9118,
-    "brotli": 8129
+    "raw": 19215,
+    "gzip": 9124,
+    "brotli": 8141
   },
   "combined": {
-    "raw": 263095,
-    "gzip": 101931,
-    "brotli": 87842
+    "raw": 263132,
+    "gzip": 101949,
+    "brotli": 87869
   }
 }
